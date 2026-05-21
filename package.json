@@ -1,0 +1,116 @@
+{
+  "name": "codex-usage-analytics-vscode",
+  "displayName": "Codex Usage Analytics",
+  "description": "Local-only VS Code companion extension for Codex telemetry, rate limits, credits, and token counters.",
+  "version": "0.1.0",
+  "publisher": "paulpavish",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paulpavish/codex-usage-analytics-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/paulpavish/codex-usage-analytics-vscode/issues"
+  },
+  "homepage": "https://github.com/paulpavish/codex-usage-analytics-vscode#readme",
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "codex",
+    "openai",
+    "vscode",
+    "analytics",
+    "usage",
+    "tokens",
+    "credits"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:codexUsage.dashboard",
+    "onCommand:codexUsage.openDashboard",
+    "onCommand:codexUsage.refresh"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "tsc -noEmit -p ./",
+    "test": "tsx --test src/test/**/*.test.ts",
+    "package:vsix": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@types/vscode": "^1.120.0",
+    "@vscode/vsce": "^3.9.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codexUsage.openDashboard",
+        "title": "Open Dashboard",
+        "category": "Codex Usage"
+      },
+      {
+        "command": "codexUsage.refresh",
+        "title": "Refresh",
+        "category": "Codex Usage"
+      }
+    ],
+    "configuration": {
+      "title": "Codex Usage",
+      "properties": {
+        "codexUsage.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 5,
+          "minimum": 2,
+          "description": "How often the extension polls the local Codex session directory for updates."
+        },
+        "codexUsage.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a compact Codex usage summary in the VS Code status bar."
+        },
+        "codexUsage.maxSessionFiles": {
+          "type": "number",
+          "default": 200,
+          "minimum": 10,
+          "description": "Maximum number of recent Codex session files to parse on each refresh."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codexUsageContainer",
+          "title": "Codex Usage",
+          "icon": "resources/codex-usage.svg"
+        }
+      ]
+    },
+    "views": {
+      "codexUsageContainer": [
+        {
+          "id": "codexUsage.dashboard",
+          "type": "webview",
+          "name": "Codex Usage"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "codexUsage.refresh",
+          "when": "view == codexUsage.dashboard",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}
